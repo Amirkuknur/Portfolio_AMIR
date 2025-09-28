@@ -1,10 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const Projects = () => {
-  const visibleElements = useScrollAnimation();
   const projects = [
     {
       title: "E-Commerce Platform",
@@ -63,9 +61,9 @@ export const Projects = () => {
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-2 gap-8 scroll-animate" id="projects-grid">
+        <div className="grid lg:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <Card key={index} className="bg-card border-border card-hover group" style={{ animationDelay: `${index * 0.1}s` }}>
+            <Card key={index} className="bg-card border-border card-hover group">
               <CardHeader className="space-y-4">
                 <div className="flex items-start justify-between">
                   <CardTitle className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">

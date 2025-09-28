@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { generateResumePDF } from '@/utils/resumeDownload';
 
 export const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -32,7 +31,7 @@ export const Navigation = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div 
-            className="text-xl font-bold gradient-text cursor-pointer hover:scale-105 transition-transform"
+            className="text-xl font-bold gradient-text cursor-pointer"
             onClick={() => scrollToSection('hero')}
           >
             Amir Kuknur
@@ -41,38 +40,31 @@ export const Navigation = () => {
           <div className="hidden md:flex items-center space-x-8">
             <button 
               onClick={() => scrollToSection('about')}
-              className="text-muted-foreground hover:text-accent transition-all duration-200 hover:scale-105"
+              className="text-muted-foreground hover:text-accent transition-colors"
             >
               About
             </button>
             <button 
               onClick={() => scrollToSection('projects')}
-              className="text-muted-foreground hover:text-accent transition-all duration-200 hover:scale-105"
+              className="text-muted-foreground hover:text-accent transition-colors"
             >
               Projects
             </button>
             <button 
               onClick={() => scrollToSection('skills')}
-              className="text-muted-foreground hover:text-accent transition-all duration-200 hover:scale-105"
+              className="text-muted-foreground hover:text-accent transition-colors"
             >
               Skills
             </button>
             <button 
               onClick={() => scrollToSection('experience')}
-              className="text-muted-foreground hover:text-accent transition-all duration-200 hover:scale-105"
+              className="text-muted-foreground hover:text-accent transition-colors"
             >
               Experience
             </button>
             <Button 
-              onClick={generateResumePDF}
-              variant="outline"
-              className="border-success text-success hover:bg-success hover:text-success-foreground hover:scale-105 transition-all duration-200"
-            >
-              📄 Resume
-            </Button>
-            <Button 
               onClick={() => scrollToSection('contact')}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground glow-effect hover:scale-105 transition-all duration-200"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground glow-effect"
             >
               Contact
             </Button>

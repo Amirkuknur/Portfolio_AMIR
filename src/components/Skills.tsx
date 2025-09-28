@@ -1,9 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const Skills = () => {
-  const visibleElements = useScrollAnimation();
   const skillCategories = [
     {
       title: "Backend Development",
@@ -80,12 +78,12 @@ export const Skills = () => {
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-2 gap-8 mb-16 scroll-animate" id="skills-grid">
+        <div className="grid lg:grid-cols-2 gap-8 mb-16">
           {skillCategories.map((category, index) => (
-            <Card key={index} className="bg-card border-border card-hover group" style={{ animationDelay: `${index * 0.1}s` }}>
+            <Card key={index} className="bg-card border-border card-hover">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-foreground group-hover:text-primary transition-colors">
-                  <span className="text-2xl group-hover:scale-110 transition-transform">{category.icon}</span>
+                <CardTitle className="flex items-center gap-3 text-foreground">
+                  <span className="text-2xl">{category.icon}</span>
                   {category.title}
                 </CardTitle>
               </CardHeader>

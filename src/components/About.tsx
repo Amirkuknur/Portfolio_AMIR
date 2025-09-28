@@ -1,8 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export const About = () => {
-  const visibleElements = useScrollAnimation();
   const highlights = [
     {
       icon: "🎓",
@@ -29,7 +27,7 @@ export const About = () => {
   return (
     <section id="about" className="py-20 bg-muted/30">
       <div className="container mx-auto px-6">
-        <div className="max-w-4xl mx-auto scroll-animate" id="about-content">
+        <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl lg:text-5xl font-bold mb-6">
               About <span className="gradient-text">Me</span>
@@ -58,12 +56,12 @@ export const About = () => {
               </div>
             </div>
             
-            <div className="grid grid-cols-2 gap-4 animate-slide-up">
+            <div className="grid grid-cols-2 gap-4">
               {highlights.map((item, index) => (
-                <Card key={index} className="bg-card border-border card-hover group">
+                <Card key={index} className="bg-card border-border card-hover">
                   <CardContent className="p-6 text-center">
-                    <div className="text-3xl mb-3 group-hover:scale-110 transition-transform">{item.icon}</div>
-                    <h4 className="font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">{item.title}</h4>
+                    <div className="text-3xl mb-3">{item.icon}</div>
+                    <h4 className="font-semibold mb-2 text-foreground">{item.title}</h4>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                   </CardContent>
                 </Card>

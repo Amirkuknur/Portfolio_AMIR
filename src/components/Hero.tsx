@@ -1,10 +1,7 @@
 import { Button } from '@/components/ui/button';
-import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { generateResumePDF } from '@/utils/resumeDownload';
 import profileImage from '@/assets/profile.jpg';
 
 export const Hero = () => {
-  const visibleElements = useScrollAnimation();
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -18,12 +15,11 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-gradient-hero opacity-5"></div>
       <div className="absolute top-20 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-float"></div>
       <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
-      <div className="absolute top-1/2 left-1/2 w-24 h-24 bg-success/20 rounded-full blur-xl animate-rotate"></div>
       
       <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Text Content */}
-          <div className="space-y-8 animate-fade-in-up scroll-animate" id="hero-content">
+          <div className="space-y-8 animate-fade-in-up">
             <div className="space-y-4">
               <p className="text-accent font-medium tracking-wide uppercase text-sm">
                 Full Stack Java Developer
@@ -44,7 +40,7 @@ export const Hero = () => {
               <Button 
                 size="lg"
                 onClick={() => scrollToSection('projects')}
-                className="bg-primary hover:bg-primary/90 text-primary-foreground glow-effect px-8 py-6 text-lg hover:scale-105 transition-transform"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground glow-effect px-8 py-6 text-lg"
               >
                 View My Work
               </Button>
@@ -52,21 +48,14 @@ export const Hero = () => {
                 size="lg"
                 variant="outline" 
                 onClick={() => scrollToSection('contact')}
-                className="border-accent text-accent hover:bg-accent hover:text-accent-foreground px-8 py-6 text-lg hover:scale-105 transition-transform"
+                className="border-accent text-accent hover:bg-accent hover:text-accent-foreground px-8 py-6 text-lg"
               >
                 Let's Connect
-              </Button>
-              <Button 
-                size="lg"
-                onClick={generateResumePDF}
-                className="bg-success hover:bg-success/90 text-success-foreground px-8 py-6 text-lg hover:scale-105 transition-transform animate-shimmer"
-              >
-                📄 Download Resume
               </Button>
             </div>
             
             {/* Stats */}
-            <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border animate-slide-up">
+            <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border">
               <div className="text-center">
                 <div className="text-2xl font-bold text-primary">5+</div>
                 <div className="text-sm text-muted-foreground">Projects</div>
@@ -83,7 +72,7 @@ export const Hero = () => {
           </div>
           
           {/* Profile Image */}
-          <div className="relative flex justify-center lg:justify-end animate-scale-in">
+          <div className="relative flex justify-center lg:justify-end">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-primary rounded-2xl blur-2xl opacity-30 animate-pulse-slow"></div>
               <div className="relative bg-card rounded-2xl p-8 shadow-card">
@@ -92,7 +81,7 @@ export const Hero = () => {
                   alt="Amir Kuknur - Full Stack Java Developer"
                   className="w-80 h-80 object-cover rounded-xl shadow-lg"
                 />
-                <div className="absolute -top-4 -right-4 bg-accent text-accent-foreground px-4 py-2 rounded-full text-sm font-semibold animate-bounce-slow">
+                <div className="absolute -top-4 -right-4 bg-accent text-accent-foreground px-4 py-2 rounded-full text-sm font-semibold animate-bounce">
                   Available for work
                 </div>
               </div>
