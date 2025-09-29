@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import ResumePDF from '@/assets/AmirSoftware.pdf';
 import { Button } from '@/components/ui/button';
 
 export const Navigation = () => {
@@ -38,37 +39,46 @@ export const Navigation = () => {
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
-            <button 
-              onClick={() => scrollToSection('about')}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              About
-            </button>
-            <button 
-              onClick={() => scrollToSection('projects')}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              Projects
-            </button>
-            <button 
-              onClick={() => scrollToSection('skills')}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              Skills
-            </button>
-            <button 
-              onClick={() => scrollToSection('experience')}
-              className="text-muted-foreground hover:text-accent transition-colors"
-            >
-              Experience
-            </button>
-            <Button 
-              onClick={() => scrollToSection('contact')}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground glow-effect"
-            >
-              Contact
-            </Button>
-          </div>
+  <button 
+    onClick={() => scrollToSection('about')}
+    className="text-muted-foreground hover:text-accent transition-colors"
+  >
+    About
+  </button>
+  <button 
+    onClick={() => scrollToSection('projects')}
+    className="text-muted-foreground hover:text-accent transition-colors"
+  >
+    Projects
+  </button>
+  <button 
+    onClick={() => scrollToSection('skills')}
+    className="text-muted-foreground hover:text-accent transition-colors"
+  >
+    Skills
+  </button>
+  <button 
+    onClick={() => scrollToSection('experience')}
+    className="text-muted-foreground hover:text-accent transition-colors"
+  >
+    Experience
+  </button>
+  <Button 
+    onClick={() => scrollToSection('contact')}
+    className="bg-primary hover:bg-primary/90 text-primary-foreground glow-effect"
+  >
+    Contact
+  </Button>
+  {/* Download Resume Button */}
+  <a 
+    href={ResumePDF} 
+    download 
+    className="bg-accent hover:bg-accent/90 text-white px-4 py-2 rounded-md transition-colors"
+  >
+    Download Resume
+  </a>
+</div>
+
           
           {/* Mobile menu button */}
           <Button 

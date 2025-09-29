@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,9 +8,8 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 
 export const Contact = () => {
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -17,51 +17,29 @@ export const Contact = () => {
     message: ''
   });
 
+  const [state, handleSubmitFormspree] = useForm("xyznkvdn"); // Replace with your Formspree ID
+
+  // Reset form and show toast on successful submission
+  useEffect(() => {
+    if (state.succeeded) {
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for your message. I'll get back to you soon!",
+      });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    }
+  }, [state.succeeded, toast]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for your message. I'll get back to you soon!",
-      });
-      setIsSubmitting(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 1000);
-  };
-
   const contactInfo = [
-    {
-      icon: "📧",
-      label: "Email",
-      value: "amirkuknur@gmail.com",
-      href: "mailto:amirkuknur@gmail.com"
-    },
-    {
-      icon: "📱",
-      label: "Phone",
-      value: "+91 9552646893",
-      href: "tel:+919552646893"
-    },
-    {
-      icon: "💼",
-      label: "LinkedIn",
-      value: "linkedin.com/in/amirkuknur",
-      href: "https://linkedin.com/in/amirkuknur"
-    },
-    {
-      icon: "🐱",
-      label: "GitHub",
-      value: "github.com/amirkuknur",
-      href: "https://github.com/amirkuknur"
-    }
+    { icon: "📧", label: "Email", value: "amirkuknur@gmail.com", href: "mailto:amirkuknur@gmail.com" },
+    { icon: "📱", label: "Phone", value: "+91 9552646893", href: "tel:+919552646893" },
+    { icon: "💼", label: "LinkedIn", value: "linkedin.com/in/amirkuknur", href: "https://linkedin.com/in/amirkuknur" },
+    { icon: "🐱", label: "GitHub", value: "github.com/amirkuknur", href: "https://github.com/amirkuknur" }
   ];
 
   return (
@@ -76,7 +54,7 @@ export const Contact = () => {
             I'd love to hear from you!
           </p>
         </div>
-        
+
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12">
           {/* Contact Form */}
           <Card className="bg-card border-border">
@@ -86,7 +64,7 @@ export const Contact = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmitFormspree} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="name">Full Name</Label>
@@ -112,9 +90,10 @@ export const Contact = () => {
                       required
                       className="bg-muted/50 border-border focus:border-primary"
                     />
+                    <ValidationError prefix="Email" field="email" errors={state.errors} />
                   </div>
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label htmlFor="subject">Subject</Label>
                   <Input
@@ -127,7 +106,7 @@ export const Contact = () => {
                     className="bg-muted/50 border-border focus:border-primary"
                   />
                 </div>
-                
+
                 <div className="space-y-2">
                   <Label htmlFor="message">Message</Label>
                   <Textarea
@@ -140,19 +119,20 @@ export const Contact = () => {
                     required
                     className="bg-muted/50 border-border focus:border-primary resize-none"
                   />
+                  <ValidationError prefix="Message" field="message" errors={state.errors} />
                 </div>
-                
+
                 <Button 
                   type="submit" 
-                  disabled={isSubmitting}
+                  disabled={state.submitting}
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground glow-effect py-6 text-lg"
                 >
-                  {isSubmitting ? "Sending..." : "Send Message"}
+                  {state.submitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>
           </Card>
-          
+
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
@@ -165,7 +145,7 @@ export const Contact = () => {
                 or just want to connect, feel free to reach out!
               </p>
             </div>
-            
+
             <div className="grid gap-4">
               {contactInfo.map((item, index) => (
                 <Card key={index} className="bg-card border-border card-hover">
@@ -186,7 +166,7 @@ export const Contact = () => {
                 </Card>
               ))}
             </div>
-            
+
             <Card className="bg-primary/10 border-primary/20">
               <CardContent className="p-6">
                 <h4 className="font-semibold text-primary mb-2">

@@ -10,7 +10,9 @@ export const Projects = () => {
       technologies: ["Spring Boot", "React.js", "MySQL", "Spring Security", "JWT", "Stripe API"],
       highlights: ["Secure Payment Processing", "Role-based Authentication", "Responsive Design"],
       status: "completed",
-      impact: "20% improved user engagement"
+      impact: "20% improved user engagement",
+      detailsLink: "https://github.com/Amirkuknur/Ecommerce-WEB.git",
+      
     },
     {
       title: "Hospital Management System",
@@ -18,7 +20,9 @@ export const Projects = () => {
       technologies: ["Spring Boot", "React.js", "MySQL", "JWT", "Payment Gateway"],
       highlights: ["1000+ Active Users", "Automated Notifications", "Multi-role Access"],
       status: "completed",
-      impact: "Serves 1000+ healthcare users"
+      impact: "Serves 1000+ healthcare users",
+      detailsLink: "https://github.com/Amirkuknur/Project.git",
+      
     },
     {
       title: "Cake Shop Management",
@@ -26,15 +30,19 @@ export const Projects = () => {
       technologies: ["JSP", "Servlet", "MySQL", "Bootstrap", "Payment Gateway"],
       highlights: ["Admin Dashboard", "Sales Analytics", "Inventory Management"],
       status: "completed",
-      impact: "Optimized query performance"
+      impact: "Optimized query performance",
+      detailsLink: "https://github.com/Amirkuknur/Cakeshop.git"
+      
     },
     {
-      title: "Microservices Architecture",
-      description: "Built scalable microservices architecture with Spring Boot, improving system performance by 40% and reducing API response time by 25%.",
-      technologies: ["Spring Boot", "Microservices", "REST APIs", "AWS", "Docker"],
-      highlights: ["40% Performance Boost", "25% Faster APIs", "Cloud Deployment"],
-      status: "ongoing",
-      impact: "40% performance improvement"
+      title: "Tourism Management System",
+      description: "Built scalable Tourism Management System  using Java where Admin to User And Payment System .",
+      technologies: ["Servlet", "JDBC", "JSP", "MySql", "Bootstrap"],
+      highlights: ["40% Performance Boost", "Payment Getways", "Booking System"],
+      status: "completed",
+      impact: "40% performance improvement",
+      detailsLink: "https://github.com/Amirkuknur/TourAndTraverl-Using-java.git",
+      
     }
   ];
 
@@ -110,13 +118,18 @@ export const Projects = () => {
                       ✨ {project.impact}
                     </span>
                     <div className="flex gap-2">
-                      <Button size="sm" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-                        View Details
-                      </Button>
-                      <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                        Live Demo
-                      </Button>
-                    </div>
+  <a href={project.detailsLink} target="_blank" rel="noopener noreferrer">
+    <Button 
+      size="sm" 
+      variant="outline" 
+      className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
+    >
+      View Details
+    </Button>
+  </a>
+  
+</div>
+
                   </div>
                 </div>
               </CardContent>
@@ -125,14 +138,21 @@ export const Projects = () => {
         </div>
         
         <div className="text-center mt-12">
-          <Button 
-            size="lg"
-            variant="outline"
-            className="border-accent text-accent hover:bg-accent hover:text-accent-foreground px-8"
-          >
-            View All Projects on GitHub
-          </Button>
-        </div>
+  <a 
+    href="https://github.com/Amirkuknur" 
+    target="_blank" 
+    rel="noopener noreferrer"
+  >
+    <Button 
+      size="lg"
+      variant="outline"
+      className="border-accent text-accent hover:bg-accent hover:text-accent-foreground px-8"
+    >
+      View All Projects on GitHub
+    </Button>
+  </a>
+</div>
+
       </div>
     </section>
   );

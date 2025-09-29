@@ -46,12 +46,7 @@ export const Footer = () => {
             ))}
           </div>
         </div>
-        
-        <div className="mt-8 pt-8 border-t border-border text-center">
-          <p className="text-muted-foreground text-sm">
-            © {currentYear} Amir Kuknur. Built with React.js, TypeScript, and Tailwind CSS.
-          </p>
-        </div>
+    
       </div>
     </footer>
   );

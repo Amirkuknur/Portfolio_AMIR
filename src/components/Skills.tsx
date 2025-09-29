@@ -59,10 +59,10 @@ export const Skills = () => {
       description: "Comprehensive training in Java, Spring Boot, React.js, and Database Management"
     },
     {
-      title: "AWS Solutions",
-      issuer: "Cloud Experience",
-      year: "2024", 
-      description: "Hands-on experience with EC2, S3, RDS deployment"
+      title: "Full Stack Java Development Internship",
+      issuer: "AIVariant",
+      year: "2025", 
+      description: "Hands-on experience with Full Stack Java Developer,Spring Boot, React.js, and MySQL,AWS"
     }
   ];
 

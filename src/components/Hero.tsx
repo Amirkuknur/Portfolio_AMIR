@@ -61,8 +61,8 @@ export const Hero = () => {
                 <div className="text-sm text-muted-foreground">Projects</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-accent">2+</div>
-                <div className="text-sm text-muted-foreground">Years Experience</div>
+                <div className="text-2xl font-bold text-accent">6 Mon+</div>
+                <div className="text-sm text-muted-foreground">Experience</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-success">40%</div>
